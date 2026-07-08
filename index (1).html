@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kisan Mitra | AI Crop Advisory</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">Kisan Mitra</div>
+    <div class="lang-toggle" id="langToggle">
+      <span id="langLabel">English</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="advisory">
+      <span class="tab-icon">🌱</span>
+      <span>Crop Advisory</span>
+    </button>
+    <button class="tab" data-tab="diagnosis">
+      <span class="tab-icon">📷</span>
+      <span>AI Photo Diagnosis</span>
+    </button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================== CROP ADVISORY PANEL ===================== -->
+    <section id="advisory" class="panel active">
+
+      <div class="weather-bar">
+        <div><span>🌡️</span> Temperature: <b id="tempValue">--</b>°C</div>
+        <div><span>💧</span> Humidity: <b id="humidityValue">--</b>%</div>
+      </div>
+
+      <form id="advisoryForm">
+        <label for="location">Farming Location / Region</label>
+        <div class="input-group">
+          <span class="icon">📍</span>
+          <input type="text" id="location" placeholder="e.g. Hyderabad, Telangana" required />
+          <button type="button" class="mic-btn" id="micBtn" title="Speak location">🎤</button>
+        </div>
+
+        <label for="rainfall">Average Annual Rainfall (mm)</label>
+        <div class="input-group">
+          <span class="icon">💧</span>
+          <input type="number" id="rainfall" placeholder="e.g. 800" required />
+        </div>
+
+        <label for="soil">Soil Classification</label>
+        <div class="input-group">
+          <span class="icon">⛰️</span>
+          <select id="soil" required>
+            <option value="">Select soil type</option>
+            <option>Red Sandy Soil</option>
+            <option>Black Cotton Soil</option>
+            <option>Alluvial Soil</option>
+            <option>Laterite Soil</option>
+            <option>Clay Soil</option>
+            <option>Loamy Soil</option>
+          </select>
+        </div>
+
+        <label for="season">Current Cropping Season</label>
+        <div class="input-group">
+          <span class="icon">☀️</span>
+          <select id="season" required>
+            <option value="">Select season</option>
+            <option>Kharif</option>
+            <option>Rabi</option>
+            <option>Zaid</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary-btn" id="advisoryBtn">Get AI Recommendation</button>
+      </form>
+
+      <h3 class="report-title advisory-title">AI Advisory Report (<span class="reportLang">English</span>)</h3>
+      <div class="report-box" id="advisoryReport">
+        Your AI Crop Recommendation will appear here...
+      </div>
+    </section>
+
+    <!-- ===================== AI PHOTO DIAGNOSIS PANEL ===================== -->
+    <section id="diagnosis" class="panel">
+
+      <div class="upload-box" id="uploadBox">
+        <img id="previewImg" class="hidden" alt="Leaf preview" />
+        <div id="uploadPlaceholder">
+          <div class="upload-icon">🖼️🔍</div>
+        </div>
+      </div>
+
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
+      <input type="file" id="galleryInput" accept="image/*" class="hidden" />
+
+      <div class="upload-actions">
+        <button type="button" class="secondary-btn" id="cameraBtn">📷 Use Camera</button>
+        <button type="button" class="secondary-btn" id="galleryBtn">🖼️ Open Gallery</button>
+      </div>
+
+      <button type="button" class="primary-btn" id="scanBtn" disabled>Scan with Gemini Multimodal AI</button>
+
+      <h3 class="report-title diagnosis-title">AI Diagnostic Report (<span class="reportLang">English</span>)</h3>
+      <div class="report-box warning" id="diagnosisReport">
+        Take or upload a leaf photo to run AI diagnostic tracking.
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
